@@ -1,0 +1,95 @@
+<Window x:Class="GestionnaireLivresWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestionnaire de Livres" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#F5F5F5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- COLONNE GAUCHE : FORMULAIRE -->
+        <ScrollViewer Grid.Column="0" Margin="20" Background="White">
+            <StackPanel Margin="20">
+                <TextBlock Text="Formulaire d'ajout/modification" FontSize="16" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                <!-- Titre -->
+                <TextBlock Text="Titre:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                <TextBox Text="{Binding Titre, UpdateSourceTrigger=PropertyChanged}" 
+                         Height="35" Padding="10" Margin="0,0,0,15" Background="#F9F9F9"/>
+
+                <!-- Auteur -->
+                <TextBlock Text="Auteur:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                <TextBox Text="{Binding Auteur, UpdateSourceTrigger=PropertyChanged}" 
+                         Height="35" Padding="10" Margin="0,0,0,15" Background="#F9F9F9"/>
+
+                <!-- Année -->
+                <TextBlock Text="Année:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                <TextBox Text="{Binding Annee, UpdateSourceTrigger=PropertyChanged}" 
+                         Height="35" Padding="10" Margin="0,0,0,15" Background="#F9F9F9"/>
+
+                <!-- Genre -->
+                <TextBlock Text="Genre:" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                <ComboBox SelectedItem="{Binding Genre, UpdateSourceTrigger=PropertyChanged}" 
+                          Height="35" Padding="10" Margin="0,0,0,15" Background="#F9F9F9">
+                    <ComboBoxItem>Roman</ComboBoxItem>
+                    <ComboBoxItem>SF</ComboBoxItem>
+                    <ComboBoxItem>Fantasy</ComboBoxItem>
+                    <ComboBoxItem>Policier</ComboBoxItem>
+                    <ComboBoxItem>Autre</ComboBoxItem>
+                </ComboBox>
+
+                <!-- Lu ? -->
+                <CheckBox Content="Lu ?" IsChecked="{Binding Lu, UpdateSourceTrigger=PropertyChanged}" 
+                          Margin="0,10,0,20" FontWeight="SemiBold"/>
+
+                <!-- Boutons d'action -->
+                <StackPanel Orientation="Vertical" Margin="0,10,0,0">
+                    <Button Content="Ajouter" Command="{Binding AjouterCommand}" 
+                            Height="40" Margin="0,0,0,10" Background="#90EE90" Foreground="Black" FontWeight="Bold"/>
+                    <Button Content="Modifier" Command="{Binding ModifierCommand}" 
+                            Height="40" Margin="0,0,0,10" Background="#87CEEB" Foreground="Black" FontWeight="Bold"/>
+                    <Button Content="Supprimer" Command="{Binding SupprimerCommand}" 
+                            Height="40" Background="#FFB6C1" Foreground="Black" FontWeight="Bold"/>
+                </StackPanel>
+
+                <!-- Statistiques -->
+                <Border Background="#E8F5E9" BorderThickness="1" BorderBrush="#C8E6C9" Margin="0,30,0,0">
+                    <StackPanel Margin="15">
+                        <TextBlock Text="Statistiques" FontSize="12" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding TotalLivres, StringFormat='Total: {0} livre(s)'}" Margin="0,0,0,5"/>
+                        <TextBlock Text="{Binding LivresLusCount, StringFormat='Lus: {0}'}" Margin="0,0,0,5"/>
+                        <TextBlock Text="{Binding PourcentageLus, StringFormat='Pourcentage: {0:F2}%'}" Margin="0,0,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- COLONNE DROITE : LISTE ET RECHERCHE -->
+        <StackPanel Grid.Column="1" Margin="20" Orientation="Vertical">
+            <!-- Barre de recherche -->
+            <TextBlock Text="Recherche temps réel:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox Text="{Binding Recherche, UpdateSourceTrigger=PropertyChanged}" 
+                     Height="35" Padding="10" Margin="0,0,0,15" Background="White"/>
+
+            <!-- DataGrid -->
+            <TextBlock Text="Liste des livres" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <DataGrid ItemsSource="{Binding LivresFiltres}" 
+                      SelectedItem="{Binding LivreSelectionne}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      Background="White"
+                      AlternatingRowBackground="#F9F9F9">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Titre" Binding="{Binding Titre}" Width="*"/>
+                    <DataGridTextColumn Header="Auteur" Binding="{Binding Auteur}" Width="150"/>
+                    <DataGridTextColumn Header="Année" Binding="{Binding Annee}" Width="80"/>
+                    <DataGridTextColumn Header="Genre" Binding="{Binding Genre}" Width="100"/>
+                    <DataGridCheckBoxColumn Header="Lu?" Binding="{Binding Lu}" Width="50"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>

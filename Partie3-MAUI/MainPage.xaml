@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GestionnaireLivresMAUI.MainPage"
+             Title="Gestionnaire de Livres">
+
+    <StackLayout Padding="10" Spacing="10">
+        <CheckBox x:Name="FilterCheckBox" Content="Afficher uniquement les livres lus" />
+
+        <CollectionView x:Name="LivresCollectionView" SelectionMode="Single">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" CornerRadius="10" HasShadow="True" BorderColor="Gray">
+                        <StackLayout Spacing="5">
+                            <Label Text="{Binding Titre}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Auteur, StringFormat='Par {0}'}" FontSize="14" />
+                            <Label Text="{Binding Annee, StringFormat='Année: {0}'}" FontSize="12" />
+                            <Label Text="{Binding Genre}" FontSize="12" TextColor="White" Padding="5" />
+                            <Label Text="✓ Lu" FontSize="12" IsVisible="{Binding Lu}" />
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+
+</ContentPage>
